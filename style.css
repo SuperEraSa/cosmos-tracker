@@ -1,0 +1,1238 @@
+/* ==========================================================================
+   Cosmos ATOM Token Tracker - Premium Space Theme CSS
+   ========================================================================== */
+
+/* Design Tokens & Theme Variables */
+:root {
+  --bg-space-dark: #06080c;
+  --bg-card-dark: rgba(12, 16, 24, 0.65);
+  --bg-card-hover: rgba(18, 24, 38, 0.75);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glass-glow: rgba(121, 67, 242, 0.25);
+  
+  /* Accent Colors */
+  --accent-purple: #7943f2;
+  --accent-purple-glow: rgba(121, 67, 242, 0.4);
+  --accent-usd: #00e676;
+  --accent-usd-glow: rgba(0, 230, 118, 0.35);
+  --accent-inr: #e5a823;
+  --accent-inr-glow: rgba(229, 168, 35, 0.35);
+  --accent-loss: #ff1744;
+  --accent-loss-glow: rgba(255, 23, 68, 0.35);
+  
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #a3a8b4;
+  --text-muted: #646975;
+  
+  /* Typography */
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-mono: 'Orbitron', monospace;
+  
+  /* Chart Colors */
+  --accent-glow: #7943f2;
+}
+
+/* 1. Global Reset & Scrollbars */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--bg-space-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  padding: 24px 16px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-space-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(121, 67, 242, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(121, 67, 242, 0.45);
+}
+
+/* 2. Space Starry Background Animation */
+.space-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #0c0f1d 0%, var(--bg-space-dark) 100%);
+}
+
+/* Generate stars using box-shadows for high performance */
+.stars-layer-1 {
+  width: 1.5px;
+  height: 1.5px;
+  background: transparent;
+  box-shadow: 
+    120px 240px #fff, 340px 120px rgba(255,255,255,0.7), 890px 450px #fff, 
+    550px 780px #fff, 200px 920px rgba(255,255,255,0.8), 1340px 180px #fff, 
+    1150px 650px rgba(255,255,255,0.9), 980px 880px #fff, 1500px 420px #fff, 
+    720px 310px rgba(255,255,255,0.6), 1600px 890px #fff, 430px 520px rgba(255,255,255,0.8);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  animation: stars-pulse 6s infinite ease-in-out;
+}
+
+.stars-layer-2 {
+  width: 2.5px;
+  height: 2.5px;
+  background: transparent;
+  box-shadow: 
+    240px 540px rgba(255, 255, 255, 0.9), 780px 150px #fff, 1100px 380px rgba(255,255,255,0.5), 
+    1400px 720px #fff, 920px 950px rgba(255,255,255,0.7), 150px 840px #fff,
+    640px 680px rgba(255,255,255,0.8), 1250px 980px #fff;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  animation: stars-pulse 10s infinite ease-in-out reverse;
+}
+
+.nebula-overlay-1 {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(121, 67, 242, 0.08) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.nebula-overlay-2 {
+  position: absolute;
+  bottom: -20%;
+  right: -20%;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(0, 230, 118, 0.04) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+@keyframes stars-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1.0; }
+}
+
+/* 3. Dashboard Container Layout */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header Component */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 12, 20, 0.4);
+  padding: 16px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(10px);
+}
+
+.header-logo-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cosmos-logo-wrapper {
+  width: 48px;
+  height: 48px;
+  position: relative;
+}
+
+.cosmos-logo {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.logo-core {
+  fill: #fff;
+  filter: drop-shadow(0 0 8px var(--accent-purple));
+}
+
+.logo-orbit {
+  fill: none;
+  stroke: rgba(121, 67, 242, 0.4);
+  stroke-width: 1.5px;
+  transform-origin: 50px 50px;
+}
+
+.logo-orbit-1 {
+  transform: rotate(30deg);
+  animation: spin 10s infinite linear;
+}
+
+.logo-orbit-2 {
+  transform: rotate(90deg);
+  animation: spin 15s infinite linear reverse;
+}
+
+.logo-orbit-3 {
+  transform: rotate(150deg);
+  animation: spin 20s infinite linear;
+}
+
+.logo-electron {
+  fill: #00e676;
+  filter: drop-shadow(0 0 4px #00e676);
+  transform-origin: 50px 50px;
+  animation: spin 12s infinite linear;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.header-text h1 {
+  font-family: var(--font-family-mono);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #fff 0%, #b8c0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+
+.ticker-badge {
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--accent-purple);
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-top: 2px;
+  box-shadow: 0 0 8px var(--accent-purple-glow);
+}
+
+.sync-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sync-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.status-indicator-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-usd);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-usd);
+}
+
+.status-indicator-dot.syncing {
+  background-color: var(--accent-inr);
+  box-shadow: 0 0 8px var(--accent-inr);
+  animation: pulse 1s infinite alternate;
+}
+
+.status-indicator-dot.error {
+  background-color: var(--accent-loss);
+  box-shadow: 0 0 8px var(--accent-loss);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.3); opacity: 1.0; }
+}
+
+.refresh-button {
+  background: rgba(121, 67, 242, 0.15);
+  border: 1px solid var(--accent-purple);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(5px);
+}
+
+.refresh-button:hover {
+  background: var(--accent-purple);
+  box-shadow: 0 0 12px var(--accent-purple-glow);
+  transform: translateY(-2px);
+}
+
+.refresh-button:active {
+  transform: translateY(0);
+}
+
+.refresh-icon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s ease;
+}
+
+.refresh-button.syncing .refresh-icon {
+  animation: spin 1s infinite linear;
+}
+
+/* Alert/Warning Banner */
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 23, 68, 0.12);
+  border: 1px solid rgba(255, 23, 68, 0.4);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #ff8a80;
+  position: relative;
+  animation: slideDown 0.3s ease;
+}
+
+.alert-banner.hidden {
+  display: none !important;
+}
+
+.alert-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.alert-close-btn {
+  background: transparent;
+  border: none;
+  color: #ff8a80;
+  font-size: 18px;
+  cursor: pointer;
+  margin-left: auto;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 4. Pricing Cards Style */
+.price-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.price-card {
+  position: relative;
+  background: var(--bg-card-dark);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.price-card:hover {
+  transform: translateY(-5px);
+  background: var(--bg-card-hover);
+}
+
+.price-card.usd-theme:hover {
+  border-color: rgba(0, 230, 118, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 230, 118, 0.08);
+}
+
+.price-card.inr-theme:hover {
+  border-color: rgba(229, 168, 35, 0.3);
+  box-shadow: 0 10px 30px rgba(229, 168, 35, 0.08);
+}
+
+.card-bg-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.usd-theme .card-bg-glow {
+  background: rgba(0, 230, 118, 0.12);
+}
+
+.inr-theme .card-bg-glow {
+  background: rgba(229, 168, 35, 0.12);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 12px;
+}
+
+.currency-label {
+  font-family: var(--font-family-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.currency-flag-wrapper {
+  background: rgba(255, 255, 255, 0.05);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.price-value-container {
+  display: flex;
+  align-items: baseline;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 16px;
+}
+
+.currency-symbol {
+  font-family: var(--font-family-mono);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.price-value {
+  font-family: var(--font-family-mono);
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.usd-theme .price-value {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.inr-theme .price-value {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.price-stat-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  font-size: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 12px;
+}
+
+.footer-label {
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.footer-value {
+  font-family: var(--font-family-mono);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.spacer {
+  margin-left: 16px;
+}
+
+/* 5. Glassmorphism Card Panels */
+.dashboard-card {
+  background: var(--bg-card-dark);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.dashboard-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card-title {
+  font-family: var(--font-family-sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+}
+
+.title-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-purple);
+  filter: drop-shadow(0 0 4px var(--accent-purple-glow));
+}
+
+.grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+/* Price Performance Matrix */
+.performance-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.matrix-item {
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 16px 14px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.matrix-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.matrix-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.matrix-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.matrix-val-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.matrix-value {
+  font-family: var(--font-family-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.trend-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+  display: none;
+}
+
+/* Color Coding for gains (+) and losses (-) */
+.matrix-item.positive .matrix-value {
+  color: var(--accent-usd);
+  text-shadow: 0 0 10px rgba(0, 230, 118, 0.2);
+}
+.matrix-item.positive .trend-icon {
+  display: block;
+  color: var(--accent-usd);
+  transform: rotate(0deg);
+}
+.matrix-item.positive {
+  border-color: rgba(0, 230, 118, 0.15);
+}
+.matrix-item.positive .matrix-glow {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(0, 230, 118, 0.1);
+  filter: blur(15px);
+}
+
+.matrix-item.negative .matrix-value {
+  color: var(--accent-loss);
+  text-shadow: 0 0 10px rgba(255, 23, 68, 0.2);
+}
+.matrix-item.negative .trend-icon {
+  display: block;
+  color: var(--accent-loss);
+  transform: rotate(90deg) scaleY(-1); /* Points down */
+}
+.matrix-item.negative {
+  border-color: rgba(255, 23, 68, 0.15);
+}
+.matrix-item.negative .matrix-glow {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 23, 68, 0.1);
+  filter: blur(15px);
+}
+
+/* CoinGecko Rank Card Styling */
+.rank-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.rank-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(121, 67, 242, 0.05);
+  border: 1px solid rgba(121, 67, 242, 0.15);
+  border-radius: 16px;
+  padding: 24px 16px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.rank-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+}
+
+.rank-title {
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.rank-number {
+  font-family: var(--font-family-mono);
+  font-size: 44px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 15px var(--accent-purple-glow);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.rank-subtitle {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.rank-stat-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.rank-detail-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.04);
+  padding-bottom: 8px;
+}
+
+.rank-detail-val {
+  font-family: var(--font-family-mono);
+  font-weight: 600;
+  color: #fff;
+}
+
+/* 6. Historical SVG Chart Styles */
+.price-chart-section {
+  width: 100%;
+}
+
+.chart-card {
+  padding: 24px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+}
+
+.chart-header .card-title {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.chart-controls {
+  display: flex;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.chart-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chart-tab:hover {
+  color: #fff;
+}
+
+.chart-tab.active {
+  background: var(--accent-purple);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(121, 67, 242, 0.3);
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 240px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 0 40px 20px 40px; /* Space for axis labels */
+}
+
+.chart-loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(12, 16, 24, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-radius: 12px;
+  transition: opacity 0.3s ease;
+}
+
+.chart-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid rgba(121, 67, 242, 0.2);
+  border-top-color: var(--accent-purple);
+  border-radius: 50%;
+  animation: spin 0.8s infinite linear;
+}
+
+.svg-chart {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Glowing price trend styling */
+#chart-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 2s forwards ease-in-out;
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Y-Axis labels positioning */
+.chart-y-labels {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: calc(100% - 20px);
+  width: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: right;
+  padding-right: 6px;
+  pointer-events: none;
+}
+
+/* X-Axis labels positioning */
+.chart-x-labels {
+  position: absolute;
+  bottom: 0;
+  left: 40px;
+  width: calc(100% - 80px);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-family-sans);
+  font-size: 10px;
+  color: var(--text-muted);
+  padding-top: 4px;
+  pointer-events: none;
+}
+
+/* Chart Interactive Tooltip */
+.chart-tooltip {
+  position: absolute;
+  background: rgba(10, 12, 18, 0.95);
+  border: 1px solid var(--accent-purple);
+  box-shadow: 0 4px 15px rgba(121, 67, 242, 0.3);
+  padding: 8px 12px;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  transform: translate(-50%, -100%);
+  margin-top: -12px;
+  transition: opacity 0.1s ease, left 0.1s ease, top 0.1s ease;
+}
+
+.chart-tooltip.hidden {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+
+.tooltip-time {
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.tooltip-price {
+  font-family: var(--font-family-mono);
+  font-weight: 700;
+  color: #fff;
+  font-size: 13px;
+}
+
+/* 7. Cosmos Ecosystem TVL Style */
+.tvl-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.tvl-highlight-block {
+  background: linear-gradient(135deg, rgba(121, 67, 242, 0.1) 0%, rgba(0, 230, 118, 0.03) 100%);
+  border: 1px solid rgba(121, 67, 242, 0.15);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.tvl-highlight-block::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(0, 230, 118, 0.08) 0%, transparent 70%);
+  filter: blur(20px);
+}
+
+.tvl-value-label {
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.tvl-value-display {
+  font-family: var(--font-family-mono);
+  font-size: 38px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.5px;
+  margin: 4px 0;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+.tvl-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.tvl-breakdown-section h3 {
+  font-size: 13px;
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.breakdown-loader {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 12px;
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.breakdown-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.breakdown-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-grow: 1;
+  width: 50%;
+}
+
+.chain-rank-badge {
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: var(--font-family-mono);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.chain-name {
+  font-weight: 600;
+  color: #fff;
+}
+
+.tvl-share-container {
+  width: 25%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 0 12px;
+}
+
+.tvl-share-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-usd));
+  border-radius: 3px;
+}
+
+.chain-tvl-value {
+  font-family: var(--font-family-mono);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: right;
+  width: 25%;
+}
+
+/* Osmosis DEX Volume Card Style */
+.dex-volume-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.dex-volume-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 230, 118, 0.03);
+  border: 1px solid rgba(0, 230, 118, 0.12);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.volume-badge {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-usd);
+  background: rgba(0, 230, 118, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 1.5px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.volume-number {
+  font-family: var(--font-family-mono);
+  font-size: 34px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(0, 230, 118, 0.15);
+  line-height: 1.2;
+}
+
+.volume-timeframe {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 4px;
+}
+
+.dex-info-box {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: auto;
+}
+
+.info-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.osmosis-circle-logo {
+  width: 22px;
+  height: 22px;
+}
+
+.info-label-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-text {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* 8. Footer Area Style */
+.dashboard-footer {
+  text-align: center;
+  padding: 24px 0;
+  margin-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.footer-note {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.footer-note a {
+  color: var(--accent-purple);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-note a:hover {
+  text-decoration: underline;
+}
+
+.footer-copyright {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* 9. Premium Card Animations */
+.animate-card {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: cardFadeIn 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.dashboard-container > *:nth-child(1) { animation-delay: 0.05s; }
+.price-cards-grid > *:nth-child(1) { animation-delay: 0.1s; }
+.price-cards-grid > *:nth-child(2) { animation-delay: 0.15s; }
+.grid-2-1:nth-of-type(1) > *:nth-child(1) { animation-delay: 0.2s; }
+.grid-2-1:nth-of-type(1) > *:nth-child(2) { animation-delay: 0.25s; }
+.price-chart-section { animation-delay: 0.3s; }
+.grid-2-1:nth-of-type(2) > *:nth-child(1) { animation-delay: 0.35s; }
+.grid-2-1:nth-of-type(2) > *:nth-child(2) { animation-delay: 0.4s; }
+
+@keyframes cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 10. Responsive Breakpoints */
+@media (max-width: 900px) {
+  .grid-2-1 {
+    grid-template-columns: 1fr;
+  }
+  
+  .performance-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  body {
+    padding: 12px 8px;
+  }
+  
+  .dashboard-container {
+    gap: 16px;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+  }
+  
+  .sync-panel {
+    justify-content: space-between;
+  }
+  
+  .price-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .price-value {
+    font-size: 38px;
+  }
+  
+  .performance-matrix {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-wrapper {
+    padding: 0 10px 20px 30px;
+    height: 200px;
+  }
+  
+  .chart-x-labels {
+    left: 30px;
+    width: calc(100% - 40px);
+  }
+  
+  .tvl-value-display {
+    font-size: 30px;
+  }
+  
+  .volume-number {
+    font-size: 26px;
+  }
+}

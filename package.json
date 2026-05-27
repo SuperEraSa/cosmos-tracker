@@ -1,0 +1,16 @@
+{
+  "name": "cosmos-atom-tracker",
+  "version": "1.0.0",
+  "description": "A premium space-themed dashboard to track the price of Cosmos ($ATOM) token, TVL, and DEX volume.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 8080"
+  },
+  "keywords": [
+    "cosmos",
+    "atom",
+    "tracker"
+  ],
+  "author": "Antigravity",
+  "license": "ISC"
+}
